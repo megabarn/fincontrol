@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinControl — Finance Automation Platform</title>
+  <meta name="description"
+    content="AI-powered finance automation platform for end-of-day processing, reconciliation, payroll, and month-end reporting." />
+  <link rel="icon" type="image/svg+xml" href="/fincontrol/vite.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" crossorigin src="/fincontrol/assets/index-ZPErc_Of.js"></script>
+  <link rel="stylesheet" crossorigin href="/fincontrol/assets/index-BR1t9zKQ.css">
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-particles"></div>
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+        <h1>FinControl</h1>
+        <p class="login-subtitle">Finance Automation Platform</p>
+      </div>
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="login-email" placeholder="admin@company.com" value="admin@company.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" value="password" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+      <p class="login-footer">Secured by <strong>FinControl</strong> v1.0</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon-sm"><i class="fas fa-shield-halved"></i></div>
+          <span class="sidebar-brand">FinControl</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-page="dashboard">
+          <i class="fas fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <div class="nav-section-label">Daily Operations</div>
+        <a href="#expenses" class="nav-item" data-page="expenses">
+          <i class="fas fa-receipt"></i><span>Expense Processing</span>
+        </a>
+        <a href="#reconciliation" class="nav-item" data-page="reconciliation">
+          <i class="fas fa-scale-balanced"></i><span>Reconciliation</span>
+        </a>
+        <a href="#cheques" class="nav-item" data-page="cheques">
+          <i class="fas fa-money-check"></i><span>Cheque Register</span>
+        </a>
+        <div class="nav-section-label">Periodic</div>
+        <a href="#payroll" class="nav-item" data-page="payroll">
+          <i class="fas fa-users"></i><span>Payroll Entries</span>
+        </a>
+        <a href="#monthend" class="nav-item" data-page="monthend">
+          <i class="fas fa-calendar-check"></i><span>Month-End</span>
+        </a>
+        <div class="nav-section-label">Monitoring</div>
+        <a href="#auditlog" class="nav-item" data-page="auditlog">
+          <i class="fas fa-clipboard-list"></i><span>Audit Log</span>
+        </a>
+        <a href="#invoices" class="nav-item" data-page="invoices">
+          <i class="fas fa-file-invoice"></i><span>Invoice Tracker</span>
+          <span class="nav-badge" id="invoice-badge">3</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">JB</div>
+          <div class="user-info">
+            <span class="user-name">James Bradford</span>
+            <span class="user-role">Finance Manager</span>
+          </div>
+        </div>
+        <button class="btn-logout" id="logout-btn" title="Sign Out"><i class="fas fa-right-from-bracket"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <h2 class="page-title" id="page-title">Dashboard</h2>
+        </div>
+        <div class="top-bar-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search..." />
+          </div>
+          <button class="notification-btn" id="notification-btn">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="top-bar-date" id="top-bar-date"></div>
+        </div>
+      </header>
+      <div class="page-content" id="page-content">
+        <!-- Pages render here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Modal overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+</body>
+
+</html>
